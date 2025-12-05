@@ -16,7 +16,7 @@ export default function App() {
   useEffect(() => {
     const saved = localStorage.getItem("employees");
     if (saved) {
-      const data = JSON.parse(saved); //parsing   
+      const data = JSON.parse(saved); //parsing
       setEmployees(data);
       setDisplayedEmployees(data);
     }
@@ -36,6 +36,7 @@ export default function App() {
       result = result.filter((emp) => {
         const fullName = emp.firstName + " " + emp.lastName;
         return (
+          //converting name into lowercase => search 
           fullName.toLowerCase().includes(searchText.toLowerCase()) ||
           emp.employeeId.toLowerCase().includes(searchText.toLowerCase())
         );
@@ -139,7 +140,7 @@ export default function App() {
           onClose={() => {
             setShowEditPopup(false);
             //employee we are editing => null (reset)
-            setCurrentEmployee(null); 
+            setCurrentEmployee(null);
           }}
           onSubmit={updateEmployee}
           employee={currentEmployee}

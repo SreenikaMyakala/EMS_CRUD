@@ -95,6 +95,8 @@ export default function PopupForm({
       className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-5"
       onClick={onClose}
     >
+      {/* used stopPropagation to not let any event (onClick) that happens in this form to trigger after event which is (onClose) in this case onClose here is responsible for closing modal  */}
+      {/* stopPropagation will not allow parent event to trigger */}
       <div
         className="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-auto"
         onClick={(e) => e.stopPropagation()}
@@ -106,9 +108,7 @@ export default function PopupForm({
                 {isEdit ? "Update Employee" : "Add New Employee"}
               </h3>
               <p className="text-gray-600">
-                {isEdit
-                  ? "Update Employee Profile"
-                  : "Register Employee Profile"}
+                {isEdit ? "Update Employee Profile" : "Add Employee Details"}
               </p>
             </div>
             <button
@@ -126,7 +126,7 @@ export default function PopupForm({
 
             {/* Employee ID */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className=" block text-sm font-medium text-gray-700 mb-2">
                 Employee ID <span className="text-red-500">*</span>
               </label>
               <input

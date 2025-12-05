@@ -7,6 +7,7 @@ export default function LayerTwo({ onSearch }) {
   const [roleFilter, setRoleFilter] = useState("all");
   const [employmentTypeFilter, setEmploymentTypeFilter] = useState("all");
 
+  //event handling
   const handleSearchClick = () => {
     onSearch(searchText, roleFilter, employmentTypeFilter);
   };
@@ -49,7 +50,8 @@ export default function LayerTwo({ onSearch }) {
         <option value="part-time">Part Time</option>
         <option value="contract">Contract</option>
       </select>
-
+       
+       {/* Search event Fired  */}
       <button
         onClick={handleSearchClick}
         className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 flex items-center justify-center gap-2 transition-colors rounded-lg"
